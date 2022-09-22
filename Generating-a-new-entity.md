@@ -1,3 +1,4 @@
+## LiveView
 1. Generate a new live entity with [mix phx.gen.live](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Live.html).
 	> ex: `mix phx.gen.live Customers Customer customers family_name:string`
 2. The console will provide you with a list of routes to include in the `lib/pcrm_web/router.ex` file under the `/` scope.
