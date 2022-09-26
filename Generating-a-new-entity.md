@@ -1,5 +1,5 @@
 ## LiveView
-1. Generate a new live entity with [mix phx.gen.live](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Live.html).
+1. Generate a new live resource with [mix phx.gen.live](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Live.html).
 	> ex: `mix phx.gen.live Customers Customer customers family_name:string`
 2. The console will provide you with a list of routes to include in the `lib/pcrm_web/router.ex` file under the `/` scope.
 3. Before migrating, update the new migration file to correspond with pcrm's standards.
@@ -19,8 +19,8 @@
 		> ex: `@primary_key {:id, :binary_id, autogenerate: true}`
 	2. Remove non-required fields from the `validate_required` function call.
 		> ex: `|> validate_required([:family_name])` 
-5. Several `.html.heex` files will be generated in `lib/pcrm_web/[entity name]_live/`.
-	1. All generated text custom to the entity should be translated using `dgettext` provided the entity's name as a domain (lower case and plural)
+5. Several `.html.heex` files will be generated in `lib/pcrm_web/[resource name]_live/`.
+	1. All generated text custom to the resource should be translated using `dgettext` provided the resource's name as a domain (lower case and plural)
 		> ex: `<%= dgettext "customers", "Family name"%>`
 	2. All universal generated text should be translated using `gettext`
 		> ex: `<%= gettext "Welcome to %{name}!", name: "pcrm" %>`
