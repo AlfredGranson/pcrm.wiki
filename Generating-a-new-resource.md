@@ -25,8 +25,11 @@
 	2. All universal generated text should be translated using `gettext`
 		> ex: `<%= gettext "Welcome to %{name}!", name: "pcrm" %>`
 	3. Run `mix gettext.extract --merge` inside the container. This will update the translation files inside of `priv/gettext`. Any strings that require translated should be done so at this point.
-6. The generated live test (ex. `test/pcrm_web/live/customer_live_test.exs`) will need to have any (generally all) tests that require authentication utilize the `register_and_log_in_user` function to pass.
-	> ex: %{conn: conn} = register_and_log_in_user(%{conn: conn})
-7. The generated controller (ex. `lib/pcrm/customers.ex`) will need to have it's inserts/updates/deleted functions updated to use `PaperTrail` instead of `Repo`
+6. The generated controller (ex. `lib/pcrm/customers.ex`) will need to have it's inserts/updates/deleted functions updated to use `PaperTrail` instead of `Repo`
    > ex: |> PaperTrail.insert() 
+7. The generated live test(s) (ex. `test/pcrm_web/live/customer_live_test.exs`) require updating.
+   1. All tests that require authentication need to utilize the `register_and_log_in_user` function to pass.
+      > ex: %{conn: conn} = register_and_log_in_user(%{conn: conn})
+   2. Create/update/delete functions require updated pattern matching for Paper Trail.
+      > ex: assert {:ok,  %{model: %Customer{}} = %{model: customer}}
 8. You can now run `mix ecto.migrate` inside the container to migrate the database.
