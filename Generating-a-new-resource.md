@@ -1,3 +1,8 @@
+# General development 
+## DB commands
+Since pcrm employs [phoenix](https://www.phoenixframework.org/]) it also employs [ecto](https://hexdocs.pm/phoenix/ecto.html). It is encouraged to read the ecto docs, however, the most used tools for working with pcrm are documented here.
+
+# Generating a new resource
 ## LiveView
 1. Generate a new live resource with [mix phx.gen.live](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Live.html).
 	> ex: `mix phx.gen.live Customers Customer customers family_name:string`
