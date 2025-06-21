@@ -1,4 +1,7 @@
 # Common tools
+## General commands
+- Running tests: `MIX_ENV=test mix test`
+
 ## DB commands
 Since pcrm employs [phoenix](https://www.phoenixframework.org/]) it also employs [ecto](https://hexdocs.pm/phoenix/ecto.html). It is encouraged to read the ecto docs, however, the most used tools for working with pcrm are documented here.
 
