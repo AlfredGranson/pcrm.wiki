@@ -5,19 +5,42 @@
   ## DB commands
   Since pcrm employs [Phoenix](https://www.phoenixframework.org/) it also employs [Ecto](https://hexdocs.pm/phoenix/ecto.html). It is encouraged to read
   the Ecto docs, however, the most used tools are documented here.
+  - Running migration: `mix ecto.migrate`
+  - Rollback migration: `mix ecto.rollback`
 
-  # Generating a new resource
-  ## LiveView
-  1. Generate a new live resource with `mix pcrm.gen.live`.
-      > ex: `mix pcrm.gen.live Customers Customer customers family_name:string`
+  ## Generating a New Resource
+  
+  Use the pcrm generator instead of the standard Phoenix one:
 
-      This wraps `mix phx.gen.live` and automatically handles: UUID primary keys, citext fields, `null: false` constraints, PaperTrail context functions,
-   translations in live views, authentication in tests, and injecting routes into the authenticated scope of the router. Please read the [phx.gen.live](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Live.html) docs for more information and command structuring.
+  `mix pcrm.gen.live Context Schema plural field:type ...`
+  
+  Example:
 
-  2. In the generated migration (`priv/repo/migrations/`), remove `null: false` from any optional (non-required) fields.
+  `mix pcrm.gen.live Orgs Org orgs name:string founded_on:date`
 
-  3. In the generated schema, remove non-required fields from the `validate_required` call.
-      > ex: `|> validate_required([:family_name])`
+  This wraps `mix phx.gen.live` and automatically:
 
-  4. Run `mix gettext.extract --merge` inside the container to update `priv/gettext`. Translate any new strings at this point.
+  - Applies project conventions:
+    - UUID primary keys
+    - citext fields
+    - `null: false`
+    - PaperTrail context functions
+    - `dgettext`/`gettext` translations
+  authenticated tests)
+  - Injects the generated routes into the authenticated scope in `lib/pcrm_web/router.ex`
+  
+  ### Flags
 
+  | Flag | Description |
+  |------|-------------|
+  | `--no-router-inject` | Skips automatic route injection and prints the standard Phoenix routes message instead, so you can add them manually |
+
+  Example without injection:
+
+  `mix pcrm.gen.live Orgs Org orgs name:string --no-router-inject`
+
+  ### After generating
+
+  Run the migration:
+
+  `mix ecto.migrate`
