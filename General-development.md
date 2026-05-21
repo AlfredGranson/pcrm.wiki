@@ -8,19 +8,16 @@
 
   # Generating a new resource
   ## LiveView
-  1. Generate a new live resource with [mix phx.gen.live](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Live.html).
-      > ex: `mix phx.gen.live Customers Customer customers family_name:string`
+  1. Generate a new live resource with `mix pcrm.gen.live`.
+      > ex: `mix pcrm.gen.live Customers Customer customers family_name:string`
 
-      Custom templates in `priv/templates/` automatically handle: UUID primary keys, citext fields, `null: false` constraints, PaperTrail context
-  functions, translations in live views, and authentication in tests.
+      This wraps `mix phx.gen.live` and automatically handles: UUID primary keys, citext fields, `null: false` constraints, PaperTrail context functions,
+   translations in live views, authentication in tests, and injecting routes into the authenticated scope of the router.
 
-  2. Add the routes printed by the generator to `lib/pcrm_web/router.ex` under the authenticated scope.
+  2. In the generated migration (`priv/repo/migrations/`), remove `null: false` from any optional (non-required) fields.
 
-  3. In the generated migration (`priv/repo/migrations/`), remove `null: false` from any optional (non-required) fields.
-
-  4. In the generated schema, remove non-required fields from the `validate_required` call.
+  3. In the generated schema, remove non-required fields from the `validate_required` call.
       > ex: `|> validate_required([:family_name])`
 
-  5. Run `mix gettext.extract --merge` inside the container to update `priv/gettext`. Translate any new strings at this point.
+  4. Run `mix gettext.extract --merge` inside the container to update `priv/gettext`. Translate any new strings at this point.
 
-  6. Run `mix ecto.migrate` inside the container.
