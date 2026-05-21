@@ -12,7 +12,7 @@
       > ex: `mix pcrm.gen.live Customers Customer customers family_name:string`
 
       This wraps `mix phx.gen.live` and automatically handles: UUID primary keys, citext fields, `null: false` constraints, PaperTrail context functions,
-   translations in live views, authentication in tests, and injecting routes into the authenticated scope of the router.
+   translations in live views, authentication in tests, and injecting routes into the authenticated scope of the router. Please read the [phx.gen.live](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Live.html) docs for more information and command structuring.
 
   2. In the generated migration (`priv/repo/migrations/`), remove `null: false` from any optional (non-required) fields.
 
